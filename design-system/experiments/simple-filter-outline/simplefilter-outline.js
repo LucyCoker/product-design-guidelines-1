@@ -86,11 +86,11 @@ export function initSimpleFilter(root) {
     `${esc(v)}<i class="fa-solid fa-check menu-item-check" aria-hidden="true"></i></button>`).join('')
 
   // A white outline button (experiment) reading "Label: value". The
-  // value is the link colour, and weight 600 once applied.
+  // value is the body text colour (no primary), and weight 600 once applied.
   const trigger = (key, label, value, { multi, end } = {}) =>
     `<button type="button" class="btn-outline theme-secondary btn-sm fm-filter-outline" data-bs-toggle="menu" data-bs-auto-close="${multi ? 'outside' : 'true'}"${end ? ' data-bs-placement="bottom-end"' : ''}${strategy} aria-expanded="false" style="white-space:nowrap;gap:6px">` +
     `<span style="font-weight:600;color:var(--bs-fg-body)">${esc(label)}:</span>` +
-    `<span data-value-of="${key}" style="color:var(--bs-link-color)">${esc(value)}</span>` +
+    `<span data-value-of="${key}" style="color:var(--bs-fg-body)">${esc(value)}</span>` +
     '<i class="fa-solid fa-chevron-down" aria-hidden="true" style="font-size:12px;color:var(--bs-fg-2)"></i></button>'
 
   const filter = (d) => {
